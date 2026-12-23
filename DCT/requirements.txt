@@ -1,0 +1,9 @@
+# Python 3.9–3.12. For CUDA, install the matching official PyTorch wheel.
+numpy==1.26.4
+rdkit==2023.9.6
+torch==2.8.0
+tokenizers==0.21.4
+
+# Used by test.py metrics --fcd
+scipy==1.13.1
+fcd-torch==1.0.7
