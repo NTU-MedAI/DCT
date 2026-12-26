@@ -101,8 +101,6 @@ python DCT/prepare_finetune_pairs.py \
 [prepare_finetune_pairs.py](prepare_finetune_pairs.py) favors pairs with $0.05 \leq q_i \leq 0.65$ and selects the product closest to $a$ within that range. If none qualify, it searches the full open interval $(0,1)$. This preference applies only to pair selection.
 
 > **Check `data/pairs/pair_preflight.json` before starting fine-tuning.** If `unmatched_train` is positive, the script writes `unmatched.csv` and stops before producing the final fragment and pair files. Review the fragment library and unmatched structures before retrying in a new directory.
->
-> In the 20-epoch A6000 pretraining run, 473 BRICS fragments covered 2,533 of 2,616 eligible PROTAC training molecules. The remaining 83 failed this check. Full-data fine-tuning did not start in that run.
 
 ### 4. Fine-tune on PROTAC-DB 2.0
 
