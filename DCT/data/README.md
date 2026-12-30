@@ -24,7 +24,7 @@ import csv
 from pathlib import Path
 
 def rows(name):
-    with (Path("data") / name).open(encoding="utf-8", newline="") as handle:
+    with (Path("DCT") / "data" / name).open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
 
 best = {r["Warhead_ID"]: r for r in rows("fotf_cpi_450.csv")
@@ -58,12 +58,12 @@ The three screening lists originally recorded the complete molecule, recruiter a
 
 ## Screening and ranking
 
-1. **Validity.** Of 10,000 outputs sampled across generation batches, 9,802 passed the validity check (98.02%). An additional 198 valid outputs brought the property-screening library to 10,000 valid structures. The initial valid list excludes those additions. This release does not contain the invalid attempts or the separate set of 198 additions. All 798 retained molecules match structures in the initial valid list.
+1. **Validity.** Of 10,000 outputs sampled across generation batches, 9,802 passed the validity check (98.02%). An additional 198 valid outputs brought the property-screening library to 10,000 valid structures. The initial valid list excludes those additions. This release does not contain the invalid attempts or the separate set of 198 additions. The 798 molecules selected by MDAM are a subset of the initial 9,802 valid structures.
 2. **MDAM.** The first screen used thresholds for predicted blood–brain barrier permeability, LogS, LogP and toxicity, favoring higher predicted permeability. The file records the retained structures, not per-molecule predictions or numerical thresholds. The benchmark metrics in Table 2 are not selection cutoffs.
-3. **Whole-molecule filter.** Using RDKit 2023.09.6 on each complete PROTAC, require molecular weight ≤ 1,500 Da and calculated LogP > 1. Allow at most one violation of these three limits: hydrogen bond donors ≤ 6, hydrogen bond acceptors ≤ 15 and calculated LogP ≤ 5. The functions are `Descriptors.MolWt`, `Crippen.MolLogP`, `Lipinski.NumHDonors` and `Lipinski.NumHAcceptors`. Applying this rule to the 798 entries reproduces the 372 retained structures. QED and SAS were not selection criteria.
+3. **Whole-molecule filter.** Using RDKit 2023.09.6 on each complete PROTAC, require molecular weight ≤ 1,500 Da and calculated LogP > 1. Allow at most one violation of these three limits: hydrogen bond donors ≤ 6, hydrogen bond acceptors ≤ 15 and calculated LogP ≤ 5. The functions are `Descriptors.MolWt`, `Crippen.MolLogP`, `Lipinski.NumHDonors` and `Lipinski.NumHAcceptors`. Of the 798 molecules selected by MDAM, 372 passed this filter and advanced to synthetic feasibility review. QED and SAS were not selection criteria.
 4. **CPI ranking.** Each warhead has one score for each of residues 68–132, 155–179 and 180–212. To reconstruct Table 3, filter the interaction file to the best segment per warhead, sort numerically by rank and retain ranks 1–10. Table S7 includes all three scores at those ranks. The ten warheads map to 13 complete molecules in the 372-entry set. The top ten illustrate the ranking and were not a selection cutoff.
 5. **Selection.** Synthetic chemists reviewed complete molecules in warhead rank order, considering reagent availability, route length and estimated cost. Twelve were shortlisted. Three were selected without structural redesign or recombination. The shortlist is ordered by warhead rank, while the synthesized set is ordered by compound number.
 
 ## Software and citation
 
-See the [repository README](../README.md) for the DCT implementation and the [original FOTF-CPI repository](https://github.com/NTU-MedAI/FOTF-CPI) for interaction modeling. CPI ranking is distinct from DCT structure-loss ranking. When citing these data, identify the LM-PROTAC study and the repository revision used.
+See the [repository README](../../README.md) for the DCT implementation and the [original FOTF-CPI repository](https://github.com/NTU-MedAI/FOTF-CPI) for interaction modeling. CPI ranking is distinct from DCT structure-loss ranking. When citing these data, identify the LM-PROTAC study and the repository revision used.
